@@ -1,4 +1,3 @@
-public interface NotificationStrategy {
-    public void SendNotification(String subscriberName, String articleTitle);
+interface NotificationStrategy {
+    void sendNotification(String subscriberName, String articleTitle);
 }
-

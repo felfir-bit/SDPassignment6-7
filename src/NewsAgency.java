@@ -1,30 +1,30 @@
 import java.util.ArrayList;
 import java.util.List;
 
-// Новостное агентство (ИЗДАТЕЛЬ) - уведомляет всех подписчиков
-public class NewsAgency {
+class NewsAgency {
     private List<Subscriber> subscribers = new ArrayList<>();
+    private List<String> articles = new ArrayList<>();
 
-    // Метод для подписки
     public void subscribe(Subscriber subscriber) {
         subscribers.add(subscriber);
-        System.out.println("✅ " + subscriber.GetName() + " подписался на новости");
     }
 
-    // Метод для отписки
     public void unsubscribe(Subscriber subscriber) {
         subscribers.remove(subscriber);
-        System.out.println("❌ " + subscriber.GetName() + " отписался от новостей");
     }
 
-    // Главный метод - опубликовать новость и уведомить всех
-    public void publishArticle(String articleTitle) {
-        System.out.println("\n📢 ВЫШЛА НОВАЯ СТАТЬЯ: " + articleTitle);
-        System.out.println("Уведомляем " + subscribers.size() + " подписчиков...");
+    public void publishArticle(String title) {
+        articles.add(title);
+        notifySubscribers(title);
+    }
 
-        // УВЕДОМЛЯЕМ ВСЕХ ПОДПИСЧИКОВ - вот он, Observer Pattern!
+    private void notifySubscribers(String articleTitle) {
         for (Subscriber subscriber : subscribers) {
-            subscriber.Update(articleTitle);
+            subscriber.update(articleTitle);
         }
+    }
+
+    public List<String> getArticles() {
+        return articles;
     }
 }
